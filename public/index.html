@@ -487,5 +487,13 @@ header nav>a,header nav .dd>a{display:inline-block;padding-top:8px;padding-botto
 input,select,textarea{font-size:16px!important}
 }
 </style>
+<style>/* telefon menusu: yesil kutucuklar */
+@media(max-width:600px){
+header nav{flex-wrap:wrap;gap:8px;justify-content:stretch;font-size:14px}
+header nav>a,header nav .dd{flex:1 1 28%}
+header nav>a,header nav .dd>a{display:block;text-align:center;padding:10px 6px!important;border:1px solid #2ee66b!important;border-radius:10px;background:rgba(46,230,107,.08)!important;animation:none!important}
+header nav>a[aria-current],header nav .dd>a[aria-current]{background:#2ee66b!important;color:#031207}
+}
+</style>
 </body>
 </html>
