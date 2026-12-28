@@ -497,7 +497,8 @@ header.open .ham i:nth-child(1){transform:translateY(7px) rotate(45deg)}
 header.open .ham i:nth-child(2){opacity:0}
 header.open .ham i:nth-child(3){transform:translateY(-7px) rotate(-45deg)}
 header nav{display:none}
-header.open nav{display:flex;flex-direction:column;flex-wrap:nowrap;width:100%;gap:8px;font-size:16px}
+header.open nav{display:flex;flex-direction:column;flex-wrap:nowrap;position:absolute;top:100%;left:12px;right:12px;z-index:20;gap:6px;font-size:16px;padding:8px;background:rgba(5,10,7,.97);border:1px solid #2ee66b;border-radius:16px;box-shadow:0 24px 48px -12px #000}
+.ham:focus:not(:focus-visible){outline:none}
 header nav>a,header nav .dd>a{display:block;padding:13px 16px!important;border:1px solid #1d3425!important;border-radius:12px;background:#09100b!important;animation:none!important}
 header nav>a[aria-current],header nav .dd>a[aria-current]{border-color:#2ee66b!important;background:#2ee66b!important;color:#031207}
 header nav .menu{display:none}
