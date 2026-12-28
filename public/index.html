@@ -86,9 +86,10 @@ header{position:relative;z-index:10}
 </style>
 <header class="w">
   <a class="logo" href="#top"><img class="rw" src="rw-logo-10.png" alt="">RezonWorks</a>
-  <nav aria-label="Ana menü"><a href="#top">Ana Sayfa</a><a href="#hizmetler">Hakkımızda</a><div class="dd"><a href="#isler">Projeler ▾</a>
+  <button class="ham" type="button" aria-label="Menü" aria-expanded="false" aria-controls="anamenu"><i></i><i></i><i></i></button>
+  <nav id="anamenu" aria-label="Ana menü"><a href="#top">Ana Sayfa</a><a href="#hizmetler">Hakkımızda</a><div class="dd"><a href="#isler">Projeler ▾</a>
 <div class="menu"><div class="panel">
-<div><a class="head" href="#masaustu">Masaüstü</a><a href="#masaustu"><b>Rezon Chat</b><span>Yakında indirilebilir.</span></a></div>
+<div><a class="head" href="#masaustu">Masaüstü</a><a href="#masaustu"><b>Rezon Chat</b><span>Windows için indirilebilir.</span></a></div>
 <div><a class="head" href="#mobil">Mobil</a><a href="#mobil"><b>Yakında</b><span>Mobil uygulamalar hazırlanıyor.</span></a></div>
 </div></div></div><a href="#surec">Süreç</a><a href="#iletisim">İletişim</a></nav>
 </header>
@@ -478,22 +479,38 @@ size();sync();})();
 <style>/* telefon */
 .dl-tel{display:none}
 @media(max-width:600px){
-header{row-gap:10px;padding-top:14px;padding-bottom:12px}
-header nav{width:100%;flex-wrap:nowrap;justify-content:space-between;gap:6px;font-size:clamp(12.5px,3.7vw,15px);white-space:nowrap}
-header nav>a,header nav .dd>a{display:inline-block;padding-top:8px;padding-bottom:6px}
+header{padding-top:14px;padding-bottom:12px}
 .cta code{font-size:clamp(13px,4.1vw,18px)}
 .dl-row{flex-direction:column;align-items:stretch}.dl-row>*{justify-content:center}
 .dl-tel{display:block;margin-top:10px;font-size:14px;color:var(--muted)}
 input,select,textarea{font-size:16px!important}
 }
 </style>
-<style>/* telefon menusu: yesil kutucuklar */
+<style>/* telefon menusu: 3 cizgi */
+.ham{display:none}
 @media(max-width:600px){
-header nav{flex-wrap:wrap;gap:8px;justify-content:stretch;font-size:14px}
-header nav>a,header nav .dd{flex:1 1 28%}
-header nav>a,header nav .dd>a{display:block;text-align:center;padding:10px 6px!important;border:1px solid #2ee66b!important;border-radius:10px;background:rgba(46,230,107,.08)!important;animation:none!important}
-header nav>a[aria-current],header nav .dd>a[aria-current]{background:#2ee66b!important;color:#031207}
+header{flex-wrap:wrap;column-gap:8px}
+header .logo{gap:8px;font-size:19px}header .logo .rw{width:72px;height:auto}
+.ham{display:flex;flex-direction:column;justify-content:center;gap:5px;margin-left:auto;width:46px;height:46px;padding:0 10px;background:rgba(46,230,107,.08);border:1px solid #2ee66b;border-radius:12px;cursor:pointer}
+.ham i{display:block;height:2px;border-radius:2px;background:#2ee66b;transition:transform .25s,opacity .25s}
+header.open .ham i:nth-child(1){transform:translateY(7px) rotate(45deg)}
+header.open .ham i:nth-child(2){opacity:0}
+header.open .ham i:nth-child(3){transform:translateY(-7px) rotate(-45deg)}
+header nav{display:none}
+header.open nav{display:flex;flex-direction:column;flex-wrap:nowrap;width:100%;gap:8px;font-size:16px}
+header nav>a,header nav .dd>a{display:block;padding:13px 16px!important;border:1px solid #1d3425!important;border-radius:12px;background:#09100b!important;animation:none!important}
+header nav>a[aria-current],header nav .dd>a[aria-current]{border-color:#2ee66b!important;background:#2ee66b!important;color:#031207}
+header nav .menu{display:none}
 }
 </style>
+<script>
+(function(){var hd=document.querySelector('header'),b=hd.querySelector('.ham');
+function set(o){hd.classList.toggle('open',o);b.setAttribute('aria-expanded',o)}
+b.addEventListener('click',function(){set(!hd.classList.contains('open'))});
+hd.querySelector('nav').addEventListener('click',function(e){if(e.target.closest('a'))set(false)});
+addEventListener('hashchange',function(){set(false)});
+addEventListener('keydown',function(e){if(e.key==='Escape')set(false)});
+document.addEventListener('pointerdown',function(e){if(!hd.contains(e.target))set(false)});})();
+</script>
 </body>
 </html>
