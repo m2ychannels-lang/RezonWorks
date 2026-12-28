@@ -203,6 +203,7 @@ form .btn{justify-self:start}
 </ul>
 <div class="dl-row"><a class="dl-go" href="https://github.com/m2ychannels-lang/rezon-chat-indir/releases/download/v1.0.7/Rezon.Chat.Setup.1.0.7.exe" rel="noopener"><img src="windows-logo.png" alt="" width="20" height="20"><span>Windows için indir<small>Windows 10/11 için</small></span></a>
 <div class="dl-mac"><svg viewBox="2 2 20 20" aria-hidden="true"><rect x="4" y="5" width="16" height="11" rx="1.5"/><path d="M2 19h20"/></svg><span>Mac için<small>Yakında</small></span></div></div>
+<p class="dl-tel">Kurulum dosyası Windows bilgisayar içindir, telefona kurulmaz.</p>
 </div>
 <div class="rc-logo"><img src="rezon-chat-icon.png" alt="Rezon Chat logosu" width="200" height="200"><strong>Rezon Chat</strong></div>
 </div>
@@ -459,7 +460,7 @@ if(window.self!==window.top){var dl=document.querySelector('.dl-go');if(dl)dl.ta
 <script>
 (function(){var c=document.getElementById('dots'),x=c.getContext('2d'),home=document.getElementById('p-top'),
 calm=matchMedia('(prefers-reduced-motion: reduce)').matches,W,H,P=[],mx=-999,my=-999,raf=0;
-function size(){var d=Math.min(devicePixelRatio||1,2);W=innerWidth;H=innerHeight;c.width=W*d;c.height=H*d;x.setTransform(d,0,0,d,0,0);
+function size(){if(innerWidth===W){H=innerHeight;var k=Math.min(devicePixelRatio||1,2);c.width=W*k;c.height=H*k;x.setTransform(k,0,0,k,0,0);return}var d=Math.min(devicePixelRatio||1,2);W=innerWidth;H=innerHeight;c.width=W*d;c.height=H*d;x.setTransform(d,0,0,d,0,0);
 var n=Math.min(150,Math.round(W*H/9000));P=[];for(var i=0;i<n;i++)P.push({x:Math.random()*W,y:Math.random()*H,vx:(Math.random()-.5)*.25,vy:-.08-Math.random()*.25,px:0,py:0,r:.7+Math.random()*1.6,a:.2+Math.random()*.55});}
 function draw(){x.clearRect(0,0,W,H);x.fillStyle='#2ee66b';for(var i=0;i<P.length;i++){var p=P[i];
 if(!calm){p.x=(p.x+p.vx+W)%W;p.y+=p.vy;if(p.y<-4)p.y=H+4;
@@ -470,8 +471,21 @@ function sync(){var on=getComputedStyle(home).display!=='none';c.style.display=o
 addEventListener('pointermove',function(e){mx=e.clientX;my=e.clientY;},{passive:true});
 document.documentElement.addEventListener('pointerleave',function(){mx=my=-999;});
 addEventListener('resize',function(){size();sync();});
+['pointerup','pointercancel'].forEach(function(n){addEventListener(n,function(e){if(e.pointerType!=='mouse')mx=my=-999;});});
 addEventListener('hashchange',function(){setTimeout(sync,0);});
 size();sync();})();
 </script>
+<style>/* telefon */
+.dl-tel{display:none}
+@media(max-width:600px){
+header{row-gap:10px;padding-top:14px;padding-bottom:12px}
+header nav{width:100%;flex-wrap:nowrap;justify-content:space-between;gap:6px;font-size:clamp(12.5px,3.7vw,15px);white-space:nowrap}
+header nav>a,header nav .dd>a{display:inline-block;padding-top:8px;padding-bottom:6px}
+.cta code{font-size:clamp(13px,4.1vw,18px)}
+.dl-row{flex-direction:column;align-items:stretch}.dl-row>*{justify-content:center}
+.dl-tel{display:block;margin-top:10px;font-size:14px;color:var(--muted)}
+input,select,textarea{font-size:16px!important}
+}
+</style>
 </body>
 </html>
