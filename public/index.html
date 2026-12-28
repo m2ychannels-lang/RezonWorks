@@ -102,7 +102,7 @@ header{position:relative;z-index:10}
 <a class="mall" href="#isler">Tüm projeler <span aria-hidden="true">→</span></a>
 </div></div></div><a href="#surec">Süreç</a><a href="#iletisim">İletişim</a></nav>
 </header>
-<main id="top">
+<main>
 <div class="page" id="p-top">
 <section class="w hero">
   <div>
@@ -617,5 +617,10 @@ header .menu a.mall{display:flex;justify-content:space-between;margin-top:6px;pa
 header .menu a.mall span{transition:transform .25s}header .menu a.mall:hover span{transform:translateX(4px)}
 @media(max-width:600px){header nav .menu{display:none}}
 </style>
+<script>
+/* acik olan sayfanin baglantisina tekrar basilinca da en tepeye don */
+document.addEventListener('click',function(e){var a=e.target.closest('a[href^="#"]');if(!a)return;var h=a.getAttribute('href'),cur=location.hash||'#top';
+if(h===cur&&h!=='#masaustu'&&h!=='#mobil'){e.preventDefault();scrollTo({top:0,behavior:'smooth'})}});
+</script>
 </body>
 </html>
