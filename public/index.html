@@ -97,8 +97,9 @@ header{position:relative;z-index:10}
   <button class="ham" type="button" aria-label="Menü" aria-expanded="false" aria-controls="anamenu"><i></i><i></i><i></i></button>
   <nav id="anamenu" aria-label="Ana menü"><a href="#top">Ana Sayfa</a><a href="#hizmetler">Hakkımızda</a><div class="dd"><a href="#isler">Projeler ▾</a>
 <div class="menu"><div class="panel">
-<div><a class="head" href="#masaustu">Masaüstü</a><a href="#masaustu"><b>Rezon Chat</b><span>Windows için indirilebilir.</span></a></div>
-<div><a class="head" href="#mobil">Mobil</a><a href="#mobil"><b>Yakında</b><span>Mobil uygulamalar hazırlanıyor.</span></a></div>
+<div><span class="mh">Masaüstü</span><a class="mi" href="#masaustu"><img src="rezon-chat-icon.png" alt="" width="40" height="40"><span class="mt"><b>Rezon Chat</b><span>Windows için indirilebilir</span></span><i aria-hidden="true"></i></a></div>
+<div><span class="mh">Mobil</span><a class="mi" href="#mobil"><span class="mic"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="7" y="3" width="10" height="18" rx="2.5"/><path d="M11 17.5h2"/></svg></span><span class="mt"><b>Mobil uygulamalar</b><span>Yakında</span></span><i aria-hidden="true"></i></a></div>
+<a class="mall" href="#isler">Tüm projeler <span aria-hidden="true">→</span></a>
 </div></div></div><a href="#surec">Süreç</a><a href="#iletisim">İletişim</a></nav>
 </header>
 <main id="top">
@@ -595,5 +596,26 @@ html.menu-open header{position:fixed;left:0;right:0;width:100%}
 <script>
 (function(){var hd=document.querySelector('header');function f(){hd.classList.toggle('scrolled',scrollY>8)}addEventListener('scroll',f,{passive:true});f();})();
 </script>
+<style>/* Projeler acilir menusu */
+header .dd .menu{width:320px;left:-16px;padding-top:14px;transform:translateY(10px) scale(.97);transform-origin:40px 0;transition:opacity .22s,transform .35s cubic-bezier(.2,.8,.2,1),visibility .22s}
+header .dd:hover .menu,header .dd:focus-within .menu{transform:none}
+header .dd.shut .menu{visibility:hidden;opacity:0}
+header .menu .panel{display:flex;flex-direction:column;gap:0;padding:8px;background:rgba(8,13,10,.97);border:1px solid #1d3425;border-radius:16px;box-shadow:0 28px 60px -20px #000,0 0 40px -22px rgba(46,230,107,.6),inset 0 1px 0 rgba(160,255,190,.08)}
+header .menu .panel>div+div{border-top:1px solid #16281c;margin-top:6px;padding-top:6px}
+header .menu .mh{display:block;padding:8px 10px 6px;font:600 11px var(--body);letter-spacing:.14em;text-transform:uppercase;color:#6f8a76}
+header .menu a.mi{display:flex;align-items:center;gap:12px;padding:10px;border:0;border-radius:10px;background:transparent;transition:background-color .2s}
+header .menu a.mi:hover,header .menu a.mi:focus-visible{background:rgba(46,230,107,.09)}
+header .menu .mi img,header .menu .mic{width:40px;height:40px;flex:none;border-radius:10px}
+header .menu .mic{display:grid;place-items:center;border:1px solid #1d3425;background:rgba(46,230,107,.06)}
+header .menu .mic svg{width:22px;height:22px;fill:none;stroke:#2ee66b;stroke-width:1.6;stroke-linecap:round}
+header .menu .mt{display:flex;flex-direction:column;min-width:0;line-height:1.35}
+header .menu .mt b{font:600 15px var(--body);color:#effbf0}
+header .menu .mt span{font-size:12.5px;color:#8aa391}
+header .menu .mi i{margin-left:auto;width:7px;height:7px;border-top:2px solid #2ee66b;border-right:2px solid #2ee66b;transform:translateX(-6px) rotate(45deg);opacity:0;transition:opacity .2s,transform .3s}
+header .menu .mi:hover i,header .menu .mi:focus-visible i{opacity:1;transform:rotate(45deg)}
+header .menu a.mall{display:flex;justify-content:space-between;margin-top:6px;padding:11px 10px 7px;border:0;border-top:1px solid #16281c;border-radius:0;font:600 13px var(--body);color:#2ee66b;background:transparent}
+header .menu a.mall span{transition:transform .25s}header .menu a.mall:hover span{transform:translateX(4px)}
+@media(max-width:600px){header nav .menu{display:none}}
+</style>
 </body>
 </html>
