@@ -4,7 +4,15 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <link rel="icon" type="image/png" href="favicon.png">
-<title>Rezon Works</title>
+<title>RezonWorks · Masaüstü ve mobil uygulamalar</title>
+<meta name="description" content="RezonWorks'ün kendi geliştirdiği masaüstü ve mobil uygulamalar. İlk uygulamamız Rezon Chat, Windows için indirilebilir.">
+<meta name="theme-color" content="#000000">
+<meta property="og:type" content="website">
+<meta property="og:title" content="RezonWorks · Masaüstü ve mobil uygulamalar">
+<meta property="og:description" content="Kendi geliştirdiğimiz uygulamaları burada paylaşıp tanıtıyoruz.">
+<meta property="og:url" content="https://rezonworks.m2ychannels.workers.dev/">
+<meta property="og:image" content="https://rezonworks.m2ychannels.workers.dev/og.png">
+<meta name="twitter:card" content="summary_large_image">
 <meta name="claude:search" content="RezonWorks: kendi masaüstü ve mobil uygulamalarını tanıtan Türkçe site. Siyah yeşil tema, projeler, yapım hikâyeleri ve iletişim.">
 <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,800&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
@@ -318,7 +326,15 @@ nav>a[aria-current],nav>a[aria-current]:hover,nav .dd>a[aria-current],nav .dd:ho
 </form>
 </section>
 </div>
-<footer>© <span id="yr">2026</span> RezonWorks</footer>
+<footer class="ft"><div class="w">
+<div class="ft-top">
+<div class="ft-brand"><a class="ft-logo" href="#top"><img src="rw-logo-10.png" alt="">RezonWorks</a><p>Kendi masaüstü ve mobil uygulamalarımızı geliştirip burada paylaşıyoruz.</p></div>
+<div><b>Sayfalar</b><a href="#top">Ana Sayfa</a><a href="#hizmetler">Hakkımızda</a><a href="#isler">Projeler</a><a href="#surec">Süreç</a></div>
+<div><b>Uygulama</b><a href="#masaustu">Rezon Chat</a><a href="#mobil">Mobil (yakında)</a></div>
+<div><b>İletişim</b><a href="#iletisim">Mesaj gönder</a><span class="ft-mail">melihcan.guclu@kaizergrens.com</span></div>
+</div>
+<div class="ft-end"><span>© <span id="yr">2026</span> RezonWorks</span><a href="#top">Başa dön ↑</a></div>
+</div></footer>
 </main>
 <script>
 document.getElementById('yr').textContent=new Date().getFullYear();
@@ -556,6 +572,28 @@ cards.forEach(function(el){io.observe(el)});return}
 /* masaustu: fare kartin uzerine gelince */
 cards.forEach(function(el){el.addEventListener('mouseenter',function(){el.classList.add('play')});
 el.addEventListener('mouseleave',function(){el.classList.remove('play')})});})();
+</script>
+<style>/* profesyonel son dokunuslar */
+::selection{background:#2ee66b;color:#031207}
+h1 em{animation:none!important}
+header{position:sticky;top:0;z-index:30}
+header::before{content:"";position:absolute;z-index:-1;top:0;bottom:0;left:50%;width:100vw;transform:translateX(-50%);background:rgba(0,0,0,.72);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);border-bottom:1px solid rgba(46,230,107,.16);opacity:0;transition:opacity .3s;pointer-events:none}
+header.scrolled::before{opacity:1}
+header.open::before{opacity:0}
+html.menu-open header{position:fixed;left:0;right:0;width:100%}
+[id^="g-"],form{scroll-margin-top:100px}
+.ft{margin-top:96px;border-top:1px solid #16281c;background:linear-gradient(180deg,#050a07,#000);text-align:left;color:var(--muted);font-size:15px}
+.ft-top{display:grid;grid-template-columns:2fr 1fr 1fr 1.4fr;gap:32px;padding:48px 0 36px}
+.ft-top>div{display:flex;flex-direction:column;align-items:flex-start;gap:8px;min-width:0}
+.ft b{color:var(--ink);font-weight:600;margin-bottom:4px}
+.ft a{text-decoration:none;transition:color .2s}.ft a:hover{color:#2ee66b}
+.ft .ft-logo{display:flex;align-items:center;gap:12px;color:var(--ink);font:800 22px var(--display)}.ft-logo img{width:64px;height:auto}
+.ft-brand p{max-width:34ch}.ft-mail{overflow-wrap:anywhere}
+.ft-end{display:flex;justify-content:space-between;gap:16px;border-top:1px solid #16281c;padding:20px 0 28px;font-size:14px}
+@media(max-width:760px){.ft{margin-top:64px}.ft-top{grid-template-columns:1fr 1fr;gap:28px 20px}.ft-top>.ft-brand,.ft-top>div:last-child{grid-column:1/-1}}
+</style>
+<script>
+(function(){var hd=document.querySelector('header');function f(){hd.classList.toggle('scrolled',scrollY>8)}addEventListener('scroll',f,{passive:true});f();})();
 </script>
 </body>
 </html>
