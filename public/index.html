@@ -528,16 +528,30 @@ nv.addEventListener('click',function(e){if(e.target.closest('a'))set(false)});
 addEventListener('hashchange',function(){set(false)});
 addEventListener('keydown',function(e){if(e.key==='Escape')set(false)});})();
 </script>
-<style>/* telefon: fare yok, kartlar kaydirirken oynar */
-.box.play,.box.pj.play,.pj.play,.row.play{transform:translateY(-8px) rotate(-1deg);border-color:#2ee66b;box-shadow:0 14px 34px -12px rgba(46,238,107,.45)}
-.row.play,.box.rc.play{transform:translateY(-6px)}
-.box.feat.play::after,.box.val.play::after{transform:scale(1.5)}
-@media(hover:none),(max-width:600px){.box,.pj,.row{transition:transform .5s cubic-bezier(.2,.8,.2,1),box-shadow .5s,border-color .5s}.box::after{transition:transform .7s}}
+<style>/* telefon: fare yok, kartlar kaydirirken canlanir */
+@media(hover:none),(max-width:600px){
+.box,.pj,.row{position:relative;overflow:hidden;transition:transform .7s cubic-bezier(.2,.8,.2,1),box-shadow .7s,border-color .7s}
+.box::before,.pj::before,.row::before{content:"";position:absolute;top:0;bottom:0;left:0;width:60%;pointer-events:none;background:linear-gradient(105deg,transparent 20%,rgba(190,255,210,.09) 50%,transparent 80%);transform:translateX(-130%) ;opacity:0}
+.box:hover,.pj:hover,.row:hover{transform:none;border-color:#1d3425;box-shadow:none}
+.box.play,.box.pj.play,.pj.play,.row.play{transform:translateY(-4px);border-color:rgba(46,238,107,.75);box-shadow:0 18px 40px -18px rgba(46,238,107,.55),inset 0 1px 0 rgba(160,255,190,.18)}
+.play::before{animation:sweep 1.3s cubic-bezier(.4,0,.2,1) .15s both}
+.box::after{transition:transform 1s cubic-bezier(.2,.8,.2,1)}
+.box .ico{transition:background-color .6s,border-color .6s,box-shadow .6s,transform .7s cubic-bezier(.2,1.4,.3,1)}
+.box.play .ico{background:rgba(46,238,107,.18);border-color:#2ee66b;box-shadow:0 0 26px -6px rgba(46,238,107,.7);transform:scale(1.06)}
+.box.play .ico svg *{animation:draw 1.2s cubic-bezier(.4,0,.2,1) both}
+.box.play .ico svg .d{animation-delay:.45s}
+.play .tags span{animation:rise .5s cubic-bezier(.2,.8,.2,1) both}
+.play .tags span:nth-child(1){animation-delay:.25s}.play .tags span:nth-child(2){animation-delay:.35s}.play .tags span:nth-child(3){animation-delay:.45s}
+}
+@keyframes sweep{0%{transform:translateX(-130%);opacity:1}100%{transform:translateX(230%);opacity:1}}
+@keyframes draw{from{stroke-dasharray:1 1;stroke-dashoffset:1}to{stroke-dasharray:1 1;stroke-dashoffset:0}}
+@keyframes rise{from{opacity:0;transform:translateY(10px)}}
 </style>
 <script>
 (function(){if(!('IntersectionObserver'in window)||!matchMedia('(hover:none),(max-width:600px)').matches||matchMedia('(prefers-reduced-motion:reduce)').matches)return;
 /* ekranin orta bandina giren kart canlanir, cikinca eski haline doner */
 var io=new IntersectionObserver(function(es){es.forEach(function(e){e.target.classList.toggle('play',e.isIntersecting)})},{rootMargin:'-30% 0px -30% 0px'});
+document.querySelectorAll('.box .ico svg *').forEach(function(s){s.setAttribute('pathLength','1')});
 document.querySelectorAll('.box,.pj,.row').forEach(function(el){io.observe(el)});})();
 </script>
 </body>
