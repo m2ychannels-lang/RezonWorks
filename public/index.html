@@ -528,5 +528,17 @@ nv.addEventListener('click',function(e){if(e.target.closest('a'))set(false)});
 addEventListener('hashchange',function(){set(false)});
 addEventListener('keydown',function(e){if(e.key==='Escape')set(false)});})();
 </script>
+<style>/* telefon: fare yok, kartlar kaydirirken oynar */
+.box.play,.box.pj.play,.pj.play,.row.play{transform:translateY(-8px) rotate(-1deg);border-color:#2ee66b;box-shadow:0 14px 34px -12px rgba(46,238,107,.45)}
+.row.play,.box.rc.play{transform:translateY(-6px)}
+.box.feat.play::after,.box.val.play::after{transform:scale(1.5)}
+@media(hover:none),(max-width:600px){.box,.pj,.row{transition:transform .5s cubic-bezier(.2,.8,.2,1),box-shadow .5s,border-color .5s}.box::after{transition:transform .7s}}
+</style>
+<script>
+(function(){if(!('IntersectionObserver'in window)||!matchMedia('(hover:none),(max-width:600px)').matches||matchMedia('(prefers-reduced-motion:reduce)').matches)return;
+/* ekranin orta bandina giren kart canlanir, cikinca eski haline doner */
+var io=new IntersectionObserver(function(es){es.forEach(function(e){e.target.classList.toggle('play',e.isIntersecting)})},{rootMargin:'-30% 0px -30% 0px'});
+document.querySelectorAll('.box,.pj,.row').forEach(function(el){io.observe(el)});})();
+</script>
 </body>
 </html>
